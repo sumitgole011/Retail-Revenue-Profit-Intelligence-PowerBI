@@ -36,7 +36,7 @@ Sales INR 15,099,553.95; profit INR 3,819,871.35; cost INR 11,279,682.60; 1,200 
 Build a fresh Power BI report from the validated CSV, test measures and slicers, compare KPI totals, export the PDF from the same report, and publish only if account permissions allow.
 
 ## 12. What is currently incomplete?
-The legacy PBIX is separate from the static PDF and has not been validated as a matching implementation. Be transparent about this distinction.
+The legacy PBIX is a different report on a different dataset (beverage-brand/retailer fields in a single `Sheet1` table), separate from the static PDF and the synthetic CSV. The PDF's rounded KPIs do reconcile with the generated CSV (RECONCILIATION.md), but it is not a Power BI export. Be transparent about this distinction.
 
 ## Suggested concise project pitch
 “I developed a reproducible retail analytics project using Python-generated synthetic transactions, data validation and a Power BI reporting specification. The dataset covers 1,200 orders and supports revenue, cost, profit, margin, customer and category analysis. I also documented the DAX measures and dashboard design. The final interactive Power BI implementation is a separate completion step.”

@@ -2,7 +2,6 @@
 Run after: python generate_dataset.py
 """
 import csv
-from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
@@ -37,3 +36,4 @@ print(f"Units sold: {units:,}")
 print(f"Orders: {len(ids):,}")
 print(f"Distinct customers: {customers:,}")
 print(f"Profit margin: {(profit / sales * 100 if sales else 0):.2f}%")
+print(f"Average order value: INR {(sales / len(rows) if rows else 0):,.2f}")

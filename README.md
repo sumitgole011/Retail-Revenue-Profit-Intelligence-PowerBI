@@ -6,9 +6,11 @@
 
 **Included artifacts:** Synthetic-data generation script, validation script, proposed DAX measures, Power BI theme, report-design PDF and an earlier PBIX.
 
-**Important limitation:** The PBIX currently in this repository does **not** reproduce the synthetic-data report shown in the PDF. The DAX measures and report interactions still require implementation and validation in Power BI Desktop. Do not treat the PDF as proof of a working interactive PBIX.
+**Important limitation:** The PBIX currently in this repository does **not** reproduce the synthetic-data report shown in the PDF — it is a legacy report on a different dataset (single `Sheet1` table: Beverage Brand, Retailer, City/State, Invoice Date, Operating Profit/Margin). The DAX measures and report interactions still require implementation and validation in Power BI Desktop. Do not treat the PDF as proof of a working interactive PBIX. See [RECONCILIATION.md](RECONCILIATION.md) for the full audit.
 
 **Reproduction path:** Generate the dataset, validate it, then follow `BUILD_GUIDE.md` to create and check the interactive report. Keep the final PBIX and visual reference synchronized before presenting this as a completed dashboard.
+
+**Verified KPIs (2026-12-23, isolated run, deterministic):** 1,200 synthetic orders, 360 distinct customers, 4,790 units, net sales INR 15,099,553.95, profit INR 3,819,871.35, cost INR 11,279,682.60, profit margin 25.30%, average order value INR 12,582.96. The static PDF's printed cards (INR 1.51Cr sales, INR 38.20L profit, 25.3% margin, etc.) and labelled charts reconcile with these figures at the PDF's rounding — details in [RECONCILIATION.md](RECONCILIATION.md). Synthetic data only; not real business results.
 
 ### Power BI portfolio project by Sumit Gole
 
@@ -51,7 +53,7 @@ New validated PBIX > PDF export
 
 **Profitability Deep Dive:** category profit contribution, margin comparison, total orders, distinct customers, average order value and cost.
 
-The [dashboard PDF](Sumit_Gole_Retail_Intelligence_Dashboard.pdf) is a **static design/reference**, not an export of the existing PBIX. Values displayed in that PDF have **not been reconciled against the current generator output**.
+The [dashboard PDF](Sumit_Gole_Retail_Intelligence_Dashboard.pdf) is a **static design/reference**, not an export of the existing PBIX. Its printed KPI cards and labelled chart values **were reconciled against the generator output on 2026-12-23** and match at the PDF's rounding (see [RECONCILIATION.md](RECONCILIATION.md)); that does not make it a Power BI export.
 
 ## Repository contents
 
@@ -62,6 +64,7 @@ The [dashboard PDF](Sumit_Gole_Retail_Intelligence_Dashboard.pdf) is a **static 
 | [DAX_measures.txt](DAX_measures.txt) | Proposed DAX for the generated CSV |
 | [theme.json](theme.json) | Optional Midnight Teal theme |
 | [BUILD_GUIDE.md](BUILD_GUIDE.md) | Steps to build and test a matching interactive dashboard |
+| [RECONCILIATION.md](RECONCILIATION.md) | Verified KPI reconciliation (validator vs PDF) and PBIX mismatch audit |
 | [Sumit_Gole_Retail_Intelligence_Dashboard.pdf](Sumit_Gole_Retail_Intelligence_Dashboard.pdf) | Static two-page dashboard reference |
 | [Sumit_Gole_Retail_Store_Analysis.pbix](Sumit_Gole_Retail_Store_Analysis.pbix) | Separate legacy/reference report; **not aligned to the PDF** |
 
@@ -79,10 +82,10 @@ The [dashboard PDF](Sumit_Gole_Retail_Intelligence_Dashboard.pdf) is a **static 
 
 ## Data quality and limitations
 - Synthetic transactions; no real customer or company data.
-- The generator creates 1,200 transactions with deterministic pseudo-random choices. Run the validator for **actual** totals; previously published PDF figures are not guaranteed to match.
+- The generator creates 1,200 transactions with deterministic pseudo-random choices (seed 1609; repeated runs are byte-identical). Run the validator for **actual** totals; the PDF figures reconcile with them at rounded precision, as documented in RECONCILIATION.md.
 - DAX measures are **not verified** in the legacy PBIX.
 - The theme is **not confirmed** to be applied in the legacy PBIX.
-- The legacy PBIX has **not** been functionally tested in Power BI Desktop.
+- The legacy PBIX has **not** been functionally tested in Power BI Desktop; read-only inspection of its layout/metadata confirms it uses a different dataset and the built-in `CY22SU11` theme, not `theme.json`.
 - The PDF and legacy PBIX should **not** be presented as the same completed report.
 
 ## Ownership and inspiration

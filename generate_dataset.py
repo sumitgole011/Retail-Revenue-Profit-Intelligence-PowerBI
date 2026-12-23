@@ -1,4 +1,8 @@
-"""Generate the exact synthetic dataset used by the dashboard PDF.
+"""Generate the deterministic synthetic dataset for this project.
+
+The aggregates of this dataset reconcile (rounded) with the KPI cards and
+labelled charts in the static dashboard PDF; see RECONCILIATION.md. The PDF
+is a static reference, not an export of the legacy PBIX in this repository.
 Author: Sumit Gole. Python standard library only.
 Run: python generate_dataset.py
 """

@@ -47,7 +47,7 @@ The numbers above are descriptive metrics from generated data. They do not prove
 ## Current limitations
 - Existing `Sumit_Gole_Retail_Store_Analysis.pbix` is a legacy/reference report and is **not matched** to the synthetic dataset or static dashboard PDF.
 - No interactive report link, verified PBIX export or independently tested DAX implementation is claimed here.
-- PDF figures have not been reconciled to a newly built Power BI report.
+- PDF KPI cards and labelled charts were reconciled against the generated CSV on 2026-12-23 (rounded values match; see [RECONCILIATION.md](RECONCILIATION.md)), but the PDF is a static reference, not an export of a newly built Power BI report, and unlabelled chart geometry was not independently measured.
 
 ## Portfolio value
 Demonstrates a reproducible analytics workflow: synthetic data generation, financial KPI definition, data-quality validation, report specification, and technical documentation. Interactive report implementation remains the next milestone.
